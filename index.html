@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time Weather Dashboard">
+    <title>Modern Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for Weather Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Weather</h1>
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="Search for a city..." aria-label="Search for a city" autocomplete="off">
+                <button id="search-btn" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </header>
+
+        <main id="weather-dashboard">
+            <!-- Empty State -->
+            <div id="empty-state" class="state-container">
+                <i class="fa-solid fa-cloud-sun empty-icon"></i>
+                <p>Enter a city name to get started.</p>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading" class="state-container hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error" class="state-container hidden">
+                <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+                <p id="error-message">City not found. Please try again.</p>
+            </div>
+
+            <!-- Weather Content -->
+            <div id="weather-content" class="weather-card hidden">
+                <div class="weather-header">
+                    <div class="location-info">
+                        <h2 id="city-name">--</h2>
+                        <p id="country-name">--</p>
+                    </div>
+                    <div class="date-time">
+                        <p id="current-date">--</p>
+                        <p id="current-time">--</p>
+                    </div>
+                </div>
+
+                <div class="weather-main">
+                    <div class="temp-container">
+                        <span id="temperature">--</span><span class="unit">°C</span>
+                    </div>
+                    <div class="condition-container">
+                        <i id="weather-icon" class="fa-solid fa-cloud"></i>
+                        <p id="condition-text">--</p>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <i class="fa-solid fa-temperature-half"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Feels Like</span>
+                            <span class="detail-value" id="feels-like">--°C</span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fa-solid fa-droplet"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Humidity</span>
+                            <span class="detail-value" id="humidity">--%</span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fa-solid fa-wind"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Wind Speed</span>
+                            <span class="detail-value" id="wind-speed">-- km/h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
